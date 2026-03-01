@@ -1,0 +1,11 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <PackageId>Minibar.SharedKernel</PackageId>
+    <Version>0.0.1</Version>
+    <Authors>Deeps</Authors>
+    <Company>Deeps</Company>
+    <PackageDescription>SharedKernel</PackageDescription>
+    <RepositoryUrl>https://github.com/Deeps358/Minibar</RepositoryUrl>
+  </PropertyGroup>
+
+</Project>

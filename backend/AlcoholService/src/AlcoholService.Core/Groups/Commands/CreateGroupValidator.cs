@@ -1,0 +1,17 @@
+using AlcoholService.Contracts.Groups;
+using AlcoholService.Entities;
+using FluentValidation;
+
+namespace AlcoholService.Core.Groups.Commands
+{
+    public class CreateGroupValidator : AbstractValidator<CreateGroupRequest>
+    {
+        public CreateGroupValidator()
+        {
+            RuleFor(g => g.Name)
+                .NotEmpty().WithMessage("Имя не может быть пустым!")
+                .MinimumLength(LengthConsts.LENGTH_3).WithMessage("Имя не может быть меньше 3 символов!")
+                .MaximumLength(LengthConsts.LENGTH_100).WithMessage("Имя не может быть больше 100 символов!");
+        }
+    }
+}

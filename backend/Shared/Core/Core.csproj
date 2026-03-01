@@ -1,0 +1,20 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <PackageId>Minibar.Core</PackageId>
+    <Version>0.0.1</Version>
+    <Authors>Deeps</Authors>
+    <Company>Deeps</Company>
+    <PackageDescription>Core</PackageDescription>
+    <RepositoryUrl>https://github.com/Deeps358/Minibar</RepositoryUrl>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="CSharpFunctionalExtensions" />
+    <PackageReference Include="Scrutor" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Shared.SharedKernel\Shared.SharedKernel.csproj" />
+  </ItemGroup>
+</Project>

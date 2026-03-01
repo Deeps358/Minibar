@@ -1,0 +1,24 @@
+﻿using AlcoholService.Core.Abstractions;
+using FluentValidation;
+using Microsoft.Extensions.DependencyInjection;
+
+namespace AlcoholService.Core
+{
+    public static class DependecyInjection
+    {
+        public static IServiceCollection AddApplication(this IServiceCollection services)
+        {
+            services.AddValidatorsFromAssembly(typeof(DependecyInjection).Assembly);
+
+            var assembly = typeof(DependecyInjection).Assembly;
+
+            services.Scan(scan => scan.FromAssemblies(assembly)
+                .AddClasses(classes => classes
+                    .AssignableToAny(typeof(ICommandHandler<,>), typeof(ICommandHandler<>), typeof(IQueryHandler<,>))) // сам зарегистрирует в DI все command и query хэндлеры (реализации интерфейса)
+                .AsSelfWithInterfaces()
+                .WithScopedLifetime());
+
+            return services;
+        }
+    }
+}

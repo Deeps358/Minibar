@@ -1,0 +1,46 @@
+﻿services:
+    postgres:
+        container_name: minibar-postgres
+        image: postgres:16-alpine
+        restart: always
+        environment:
+            POSTGRES_USER: postgres
+            POSTGRES_PASSWORD: postgres
+        ports:
+            - "5435:5432"
+        volumes:
+            - postgres-data:/var/lib/postgresql/data
+            - ./docker/postgres/init-db.sql:/docker-entrypoint-initdb.d/init.sql
+
+    seq:
+      image: datalust/seq:latest
+      container_name: minibar-seq
+      restart: always
+      environment: 
+        - ACCEPT_EULA=Y
+        - SEQ_FIRSTRUN_ADMINPASSWORD=N
+      ports:
+        - 5342:5341
+        - 8082:80
+
+    redis:
+      container_name: minibar-redis
+      image: redis:alpine
+      ports:
+        - "6380:6379"
+      restart: always
+
+    alcohol_service:
+        container_name: minibar-alcohol_service
+        build:
+            context: ./backend
+            dockerfile: AlcoholService/Dockerfile
+        ports:
+            - "5185:5185"
+        environment:
+            - ASPNETCORE_ENVIRONMENT=Docker
+            - ASPNETCORE_URLS=http://+:5185
+        restart: always
+
+volumes:
+    postgres-data:

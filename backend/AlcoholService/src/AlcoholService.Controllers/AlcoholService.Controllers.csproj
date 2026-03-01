@@ -1,0 +1,9 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.Core" />
+    <PackageReference Include="Minibar.Framework" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\AlcoholService.Core\AlcoholService.Core.csproj" />
+  </ItemGroup>
+</Project>
