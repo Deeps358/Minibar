@@ -54,10 +54,9 @@ namespace AlcoholService.Core.Groups.Commands
                 command.Group.IsActive)
                 .Value;
 
-            Result<Guid, Error> newGroupResult = await _groupsRepository.CreateAsync(newGroup, cancellationToken);
+            Result<Guid, Error> newGroupResult = await _groupsRepository.AddAsync(newGroup, cancellationToken);
             if (newGroupResult.IsFailure)
             {
-                transactionScope.Rollback();
                 _logger.LogInformation($"Ошибка записи группы в базу в CreateGroupHandler: {newGroupResult.Error}");
                 return newGroupResult.Error;
             }
@@ -65,14 +64,12 @@ namespace AlcoholService.Core.Groups.Commands
             UnitResult<Error> saveResult = await _transactionManager.SaveChangesAsync(cancellationToken);
             if (saveResult.IsFailure)
             {
-                transactionScope.Rollback();
                 return saveResult.Error;
             }
 
             var commitedResult = transactionScope.Commit();
             if (commitedResult.IsFailure)
             {
-                transactionScope.Rollback();
                 return commitedResult.Error;
             }
 

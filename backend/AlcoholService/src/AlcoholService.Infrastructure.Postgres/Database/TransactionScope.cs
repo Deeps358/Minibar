@@ -47,6 +47,18 @@ namespace AlcoholService.Infrastructure.Postgres.Database
 
         public void Dispose()
         {
+            if (_transaction.Connection is not null) // проверка, что транзакция активна
+            {
+                try
+                {
+                    _transaction.Rollback();  // на случай, если Commit() не был вызван, защита от зависших транзакций
+                }
+                catch (Exception ex)
+                {
+                    _logger.LogWarning(ex, "Rollback в Dispose() не выполнен");
+                }
+            }
+
             _transaction.Dispose();
         }
     }

@@ -27,13 +27,11 @@ namespace AlcoholService.Infrastructure.Postgres.Repositories
             _logger = logger;
         }
 
-        public async Task<Result<Guid, Error>> CreateAsync(Alcohol alcohol, CancellationToken cancellationToken)
+        public async Task<Result<Guid, Error>> AddAsync(Alcohol alcohol, CancellationToken cancellationToken)
         {
             try
             {
                 EntityEntry<Alcohol> addedAlcohol = await _dbContext.Alcohols.AddAsync(alcohol, cancellationToken);
-
-                await _dbContext.SaveChangesAsync();
 
                 _logger.LogInformation("В базу добавлен новый алкоголь с Id = {0}", addedAlcohol.Entity.Id.Value);
 
@@ -83,8 +81,6 @@ namespace AlcoholService.Infrastructure.Postgres.Repositories
                 }
 
                 string stringIds = string.Join(", ", ids.Select(i => i.Value).ToArray());
-
-                await _dbContext.SaveChangesAsync();
 
                 _logger.LogInformation("Получен алкоголь с id = {0} в AlcoholRepository, GetByIdsAsync", stringIds);
 

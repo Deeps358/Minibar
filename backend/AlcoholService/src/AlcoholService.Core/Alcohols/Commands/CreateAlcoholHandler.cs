@@ -70,7 +70,6 @@ namespace AlcoholService.Core.Alcohols.Commands
 
                 if (requestedParent.IsFailure)
                 {
-                    transactionScope.Rollback();
                     return requestedParent.Error;
                 }
 
@@ -82,7 +81,6 @@ namespace AlcoholService.Core.Alcohols.Commands
 
             if (requestedGroups.IsFailure)
             {
-                transactionScope.Rollback();
                 return requestedGroups.Error;
             }
 
@@ -103,10 +101,9 @@ namespace AlcoholService.Core.Alcohols.Commands
                 command.Alcohol.IsActive)
                 .Value;
 
-            Result<Guid, Error> newAlcoResult = await _alcoholsRepository.CreateAsync(newAlcohol, cancellationToken);
+            Result<Guid, Error> newAlcoResult = await _alcoholsRepository.AddAsync(newAlcohol, cancellationToken);
             if (newAlcoResult.IsFailure)
             {
-                transactionScope.Rollback();
                 _logger.LogInformation($"Ошибка записи алкоголя в базу в CreateAlcoholHandler: {newAlcoResult.Error}");
                 return newAlcoResult.Error;
             }
@@ -114,14 +111,12 @@ namespace AlcoholService.Core.Alcohols.Commands
             UnitResult<Error> saveResult = await _transactionManager.SaveChangesAsync(cancellationToken);
             if(saveResult.IsFailure)
             {
-                transactionScope.Rollback();
                 return saveResult.Error;
             }
 
-            var commitedResult = transactionScope.Commit();
+            UnitResult<Error> commitedResult = transactionScope.Commit();
             if (commitedResult.IsFailure)
             {
-                transactionScope.Rollback();
                 return commitedResult.Error;
             }
 

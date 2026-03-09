@@ -27,13 +27,11 @@ namespace AlcoholService.Infrastructure.Postgres.Repositories
             _logger = logger;
         }
 
-        public async Task<Result<Guid, Error>> CreateAsync(Group group, CancellationToken cancellationToken)
+        public async Task<Result<Guid, Error>> AddAsync(Group group, CancellationToken cancellationToken)
         {
             try
             {
                 EntityEntry<Group> addedGroup = await _dbContext.Groups.AddAsync(group, cancellationToken);
-
-                await _dbContext.SaveChangesAsync();
 
                 _logger.LogInformation("В базу добавлена новая группа с Id = {0}", addedGroup.Entity.Id.Value);
 
@@ -82,8 +80,6 @@ namespace AlcoholService.Infrastructure.Postgres.Repositories
                 }
 
                 string stringIds = string.Join(", ", ids.Select(i => i.Value).ToArray());
-
-                await _dbContext.SaveChangesAsync();
 
                 _logger.LogInformation("Получена группа с id = {0} в GroupRepository, GetByIdsAsync", stringIds);
 
