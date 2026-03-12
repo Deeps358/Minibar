@@ -17,7 +17,7 @@ namespace AlcoholService.Infrastructure.Postgres.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "10.0.3")
+                .HasAnnotation("ProductVersion", "10.0.4")
                 .HasAnnotation("Relational:MaxIdentifierLength", 63);
 
             NpgsqlModelBuilderExtensions.HasPostgresExtension(modelBuilder, "ltree");
@@ -37,18 +37,12 @@ namespace AlcoholService.Infrastructure.Postgres.Migrations
                         .HasColumnType("boolean")
                         .HasColumnName("is_active");
 
-                    b.Property<Guid?>("ParentId")
-                        .HasColumnType("uuid")
-                        .HasColumnName("parent_id");
-
                     b.Property<DateTime>("UpdatedAt")
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("updated_at");
 
                     b.HasKey("Id")
                         .HasName("pk_alcohols");
-
-                    b.HasIndex("ParentId");
 
                     b.ToTable("alcohols", (string)null);
                 });
@@ -96,6 +90,10 @@ namespace AlcoholService.Infrastructure.Postgres.Migrations
                         .HasColumnType("boolean")
                         .HasColumnName("is_active");
 
+                    b.Property<Guid?>("ParentId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("parent_id");
+
                     b.Property<DateTime>("UpdatedAt")
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("updated_at");
@@ -103,16 +101,13 @@ namespace AlcoholService.Infrastructure.Postgres.Migrations
                     b.HasKey("Id")
                         .HasName("pk_groups");
 
+                    b.HasIndex("ParentId");
+
                     b.ToTable("groups", (string)null);
                 });
 
             modelBuilder.Entity("AlcoholService.Entities.Alcohol", b =>
                 {
-                    b.HasOne("AlcoholService.Entities.Alcohol", "Parent")
-                        .WithMany("Childrens")
-                        .HasForeignKey("ParentId")
-                        .OnDelete(DeleteBehavior.Restrict);
-
                     b.OwnsOne("AlcoholService.Entities.ValueObjects.Alcohols.AlcoABV", "ABV", b1 =>
                         {
                             b1.Property<Guid>("AlcoholId")
@@ -190,8 +185,6 @@ namespace AlcoholService.Infrastructure.Postgres.Migrations
 
                     b.Navigation("Name")
                         .IsRequired();
-
-                    b.Navigation("Parent");
                 });
 
             modelBuilder.Entity("AlcoholService.Entities.AlcoholGroup", b =>
@@ -211,6 +204,11 @@ namespace AlcoholService.Infrastructure.Postgres.Migrations
 
             modelBuilder.Entity("AlcoholService.Entities.Group", b =>
                 {
+                    b.HasOne("AlcoholService.Entities.Group", "Parent")
+                        .WithMany("Childrens")
+                        .HasForeignKey("ParentId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
                     b.OwnsOne("AlcoholService.Entities.ValueObjects.Groups.GroupName", "Name", b1 =>
                         {
                             b1.Property<Guid>("GroupId")
@@ -235,18 +233,20 @@ namespace AlcoholService.Infrastructure.Postgres.Migrations
 
                     b.Navigation("Name")
                         .IsRequired();
+
+                    b.Navigation("Parent");
                 });
 
             modelBuilder.Entity("AlcoholService.Entities.Alcohol", b =>
                 {
-                    b.Navigation("Childrens");
-
                     b.Navigation("Groups");
                 });
 
             modelBuilder.Entity("AlcoholService.Entities.Group", b =>
                 {
                     b.Navigation("Alcohols");
+
+                    b.Navigation("Childrens");
                 });
 #pragma warning restore 612, 618
         }

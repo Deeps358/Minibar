@@ -50,6 +50,7 @@ namespace AlcoholService.Core.Groups.Queries.GetAll
                 .Select(g => new GroupDto(
                     g.Id.Value,
                     g.Name.Name,
+                    g.ParentId.Value,
                     g.IsActive,
                     g.CreatedAt,
                     g.UpdatedAt))

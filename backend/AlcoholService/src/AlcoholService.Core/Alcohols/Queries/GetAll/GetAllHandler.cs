@@ -57,7 +57,6 @@ namespace AlcoholService.Core.Alcohols.Queries.GetAll
                         a.Info.Country_Origin,
                         a.Info.Country_Spill,
                         a.Info.Price.Value),
-                    ParentId = a.ParentId.Value,
                     IsActive = a.IsActive,
                     CreatedAt = a.CreatedAt,
                     UpdatedAt = a.UpdatedAt,

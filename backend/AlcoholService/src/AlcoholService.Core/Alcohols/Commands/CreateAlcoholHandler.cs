@@ -52,7 +52,6 @@ namespace AlcoholService.Core.Alcohols.Commands
                     command.Alcohol.Info.Country_Spill,
                     command.Alcohol.Info.Price)
                 : null;
-            Alcohol? parent = null;
 
             Result<ITransactionScope, Error> transactionScopeResult = await _transactionManager.BeginTransactionAsync(cancellationToken); // открытие транзакции
             if (transactionScopeResult.IsFailure)
@@ -61,20 +60,6 @@ namespace AlcoholService.Core.Alcohols.Commands
             }
 
             using ITransactionScope transactionScope = transactionScopeResult.Value;
-
-            if (command.Alcohol.ParentId.HasValue)
-            {
-                var requestedParent = await _alcoholsRepository.GetByIdsAsync(
-                    [AlcoId.GetCurrent(command.Alcohol.ParentId.Value)],
-                    cancellationToken);
-
-                if (requestedParent.IsFailure)
-                {
-                    return requestedParent.Error;
-                }
-
-                parent = requestedParent.Value[0];
-            }
 
             GroupId[] groupIds = command.Alcohol.GroupsIds.Select(GroupId.GetCurrent).ToArray();
             var requestedGroups = await _groupsRepository.GetByIdsAsync(groupIds, cancellationToken);
@@ -96,7 +81,6 @@ namespace AlcoholService.Core.Alcohols.Commands
                 newAlcoName,
                 newAlcoABV,
                 newAlcoInfo,
-                parent,
                 alcoGroups,
                 command.Alcohol.IsActive)
                 .Value;

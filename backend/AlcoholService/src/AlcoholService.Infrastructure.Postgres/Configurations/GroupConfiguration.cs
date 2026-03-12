@@ -28,6 +28,19 @@ namespace AlcoholService.Infrastructure.Postgres.Configurations
                     .IsUnique();
             });
 
+            builder.Navigation(g => g.Parent).IsRequired(false);
+            builder.HasIndex(g => g.ParentId);
+
+            builder.Property(g => g.ParentId)
+                .IsRequired(false)
+                .HasColumnName("parent_id");
+
+            builder
+                .HasOne(g => g.Parent)
+                .WithMany(g => g.Childrens)
+                .HasForeignKey(g => g.ParentId)
+                .OnDelete(DeleteBehavior.Restrict);
+
             builder.Property(g => g.IsActive)
                 .IsRequired()
                 .HasColumnName("is_active");

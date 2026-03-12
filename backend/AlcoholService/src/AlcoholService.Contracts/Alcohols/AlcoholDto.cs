@@ -10,8 +10,6 @@ namespace AlcoholService.Contracts.Alcohols
 
         public AlcoInfoDto? AlcoInfo { get; init; }
 
-        public Guid? ParentId { get; init; }
-
         public bool IsActive { get; init; }
 
         public DateTime CreatedAt { get; init; }

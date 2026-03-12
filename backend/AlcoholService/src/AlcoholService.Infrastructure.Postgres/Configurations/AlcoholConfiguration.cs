@@ -59,19 +59,6 @@ namespace AlcoholService.Infrastructure.Postgres.Configurations
                     .HasJsonPropertyName("price");
             });
 
-            builder.Navigation(a => a.Parent).IsRequired(false);
-            builder.HasIndex(a => a.ParentId);
-
-            builder.Property(a => a.ParentId)
-                .IsRequired(false)
-                .HasColumnName("parent_id");
-
-            builder
-                .HasOne(a => a.Parent)
-                .WithMany(a => a.Childrens)
-                .HasForeignKey(a => a.ParentId)
-                .OnDelete(DeleteBehavior.Restrict); // родителя с детьми не удалить
-
             builder.Property(a => a.IsActive)
                 .IsRequired()
                 .HasColumnName("is_active");

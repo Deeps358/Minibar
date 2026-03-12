@@ -48,9 +48,26 @@ namespace AlcoholService.Core.Groups.Commands
             GroupId newGroupId = GroupId.Create();
             GroupName newGroupName = GroupName.GetCurrent(command.Group.Name);
 
+            Group? parent = null;
+
+            if (command.Group.ParentId.HasValue)
+            {
+                var requestedParent = await _groupsRepository.GetByIdsAsync(
+                    [GroupId.GetCurrent(command.Group.ParentId.Value)],
+                    cancellationToken);
+
+                if (requestedParent.IsFailure)
+                {
+                    return requestedParent.Error;
+                }
+
+                parent = requestedParent.Value[0];
+            }
+
             Group newGroup = Group.Create(
                 newGroupId,
                 newGroupName,
+                parent,
                 command.Group.IsActive)
                 .Value;
 
