@@ -94,6 +94,12 @@ namespace AlcoholService.Infrastructure.Postgres.Migrations
                         .HasColumnType("uuid")
                         .HasColumnName("parent_id");
 
+                    b.Property<string>("Path")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("ltree")
+                        .HasColumnName("path");
+
                     b.Property<DateTime>("UpdatedAt")
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("updated_at");
@@ -102,6 +108,11 @@ namespace AlcoholService.Infrastructure.Postgres.Migrations
                         .HasName("pk_groups");
 
                     b.HasIndex("ParentId");
+
+                    b.HasIndex("Path")
+                        .HasDatabaseName("idx_groups_path");
+
+                    NpgsqlIndexBuilderExtensions.HasMethod(b.HasIndex("Path"), "gist");
 
                     b.ToTable("groups", (string)null);
                 });
@@ -211,21 +222,28 @@ namespace AlcoholService.Infrastructure.Postgres.Migrations
 
                     b.OwnsOne("AlcoholService.Entities.ValueObjects.Groups.GroupName", "Name", b1 =>
                         {
-                            b1.Property<Guid>("GroupId")
-                                .HasColumnType("uuid");
+                            b1.Property<Guid>("GroupId");
 
-                            b1.Property<string>("Name")
+                            b1.Property<string>("NameEng")
                                 .IsRequired()
-                                .HasMaxLength(100)
-                                .HasColumnType("character varying(100)")
-                                .HasColumnName("name");
+                                .HasMaxLength(50)
+                                .HasJsonPropertyName("name_eng");
+
+                            b1.Property<string>("NameRus")
+                                .IsRequired()
+                                .HasMaxLength(50)
+                                .HasJsonPropertyName("name_rus");
 
                             b1.HasKey("GroupId");
 
-                            b1.HasIndex("Name")
+                            b1.HasIndex("NameRus")
                                 .IsUnique();
 
                             b1.ToTable("groups");
+
+                            b1
+                                .ToJson("name")
+                                .HasColumnType("jsonb");
 
                             b1.WithOwner()
                                 .HasForeignKey("GroupId");

@@ -47,13 +47,20 @@ namespace AlcoholService.Core.Groups.Queries.GetAll
                 .Take(size);
 
             var allGroups = await allGroupsQuery
-                .Select(g => new GroupDto(
-                    g.Id.Value,
-                    g.Name.Name,
-                    g.ParentId.Value,
-                    g.IsActive,
-                    g.CreatedAt,
-                    g.UpdatedAt))
+                .Select(g => new GroupDto
+                {
+                    Id = g.Id.Value,
+                    Name = new GroupNameDto(
+                        g.Name.NameRus,
+                        g.Name.NameEng),
+                    Path = g.Path.Value,
+                    ParentId = g.ParentId == null
+                        ? null
+                        : g.ParentId.Value,
+                    IsActive = g.IsActive,
+                    CreatedAt = g.CreatedAt,
+                    UpdatedAt = g.UpdatedAt,
+                })
                 .ToListAsync(cancellationToken);
 
             return new GetAllDto(

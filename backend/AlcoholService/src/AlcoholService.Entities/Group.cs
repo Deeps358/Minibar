@@ -17,11 +17,13 @@ namespace AlcoholService.Entities
         private Group(
             GroupId id,
             GroupName name,
+            GroupPath path,
             Group? parent,
             bool isActive)
         {
             Id = id;
             Name = name;
+            Path = path;
             Parent = parent;
             IsActive = isActive;
             CreatedAt = DateTime.UtcNow;
@@ -30,7 +32,9 @@ namespace AlcoholService.Entities
 
         public GroupId Id { get; private set; } = null!;
 
-        public GroupName Name { get; private set; } = null!;
+        public GroupName Name { get; private set; } = default!;
+
+        public GroupPath Path { get; private set; } = default!;
 
         public GroupId? ParentId { get; private set; }
 
@@ -49,10 +53,11 @@ namespace AlcoholService.Entities
         public static Result<Group> Create(
             GroupId id,
             GroupName name,
+            GroupPath path,
             Group? parent,
             bool isActive)
         {
-            Group group = new Group(id, name, parent, isActive);
+            Group group = new Group(id, name, path, parent, isActive);
             return group;
         }
     }

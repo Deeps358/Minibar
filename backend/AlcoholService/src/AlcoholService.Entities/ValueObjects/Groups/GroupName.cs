@@ -7,13 +7,16 @@ namespace AlcoholService.Entities.ValueObjects.Groups
             // efcore
         }
 
-        private GroupName(string name)
+        private GroupName(string nameRus, string nameEng)
         {
-            Name = name;
+            NameRus = nameRus;
+            NameEng = nameEng;
         }
 
-        public string Name { get; } = string.Empty;
+        public string NameRus { get; } = string.Empty;
 
-        public static GroupName GetCurrent(string name) => new(name);
+        public string NameEng { get; } = string.Empty;
+
+        public static GroupName GetCurrent(string nameRus, string nameEng) => new(nameRus, nameEng);
     }
 }

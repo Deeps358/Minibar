@@ -61,8 +61,8 @@ namespace AlcoholService.Core.Alcohols.Commands
 
             using ITransactionScope transactionScope = transactionScopeResult.Value;
 
-            GroupId[] groupIds = command.Alcohol.GroupsIds.Select(GroupId.GetCurrent).ToArray();
-            var requestedGroups = await _groupsRepository.GetByIdsAsync(groupIds, cancellationToken);
+            GroupId groupId = GroupId.GetCurrent(command.Alcohol.GroupId);
+            var requestedGroups = await _groupsRepository.GetByIdsAsync([groupId], cancellationToken);
 
             if (requestedGroups.IsFailure)
             {

@@ -21,7 +21,6 @@ namespace AlcoholService.Infrastructure.Postgres.Migrations
                     id = table.Column<Guid>(type: "uuid", nullable: false),
                     name = table.Column<string>(type: "character varying(100)", maxLength: 100, nullable: false),
                     abv = table.Column<float>(type: "real", nullable: true),
-                    parent_id = table.Column<Guid>(type: "uuid", nullable: true),
                     is_active = table.Column<bool>(type: "boolean", nullable: false),
                     created_at = table.Column<DateTime>(type: "timestamp with time zone", nullable: false),
                     updated_at = table.Column<DateTime>(type: "timestamp with time zone", nullable: false),
@@ -30,12 +29,6 @@ namespace AlcoholService.Infrastructure.Postgres.Migrations
                 constraints: table =>
                 {
                     table.PrimaryKey("pk_alcohols", x => x.id);
-                    table.ForeignKey(
-                        name: "FK_alcohols_alcohols_parent_id",
-                        column: x => x.parent_id,
-                        principalTable: "alcohols",
-                        principalColumn: "id",
-                        onDelete: ReferentialAction.Restrict);
                 });
 
             migrationBuilder.CreateTable(
@@ -43,14 +36,22 @@ namespace AlcoholService.Infrastructure.Postgres.Migrations
                 columns: table => new
                 {
                     id = table.Column<Guid>(type: "uuid", nullable: false),
-                    name = table.Column<string>(type: "character varying(100)", maxLength: 100, nullable: false),
+                    path = table.Column<string>(type: "ltree", maxLength: 150, nullable: false),
+                    parent_id = table.Column<Guid>(type: "uuid", nullable: true),
                     is_active = table.Column<bool>(type: "boolean", nullable: false),
                     created_at = table.Column<DateTime>(type: "timestamp with time zone", nullable: false),
-                    updated_at = table.Column<DateTime>(type: "timestamp with time zone", nullable: false)
+                    updated_at = table.Column<DateTime>(type: "timestamp with time zone", nullable: false),
+                    name = table.Column<string>(type: "jsonb", nullable: false)
                 },
                 constraints: table =>
                 {
                     table.PrimaryKey("pk_groups", x => x.id);
+                    table.ForeignKey(
+                        name: "FK_groups_groups_parent_id",
+                        column: x => x.parent_id,
+                        principalTable: "groups",
+                        principalColumn: "id",
+                        onDelete: ReferentialAction.Restrict);
                 });
 
             migrationBuilder.CreateTable(
@@ -97,15 +98,15 @@ namespace AlcoholService.Infrastructure.Postgres.Migrations
                 unique: true);
 
             migrationBuilder.CreateIndex(
-                name: "IX_alcohols_parent_id",
-                table: "alcohols",
-                column: "parent_id");
+                name: "idx_groups_path",
+                table: "groups",
+                column: "path")
+                .Annotation("Npgsql:IndexMethod", "gist");
 
             migrationBuilder.CreateIndex(
-                name: "IX_groups_name",
+                name: "IX_groups_parent_id",
                 table: "groups",
-                column: "name",
-                unique: true);
+                column: "parent_id");
         }
 
         /// <inheritdoc />

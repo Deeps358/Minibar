@@ -46,7 +46,9 @@ namespace AlcoholService.Core.Groups.Commands
             using ITransactionScope transactionScope = transactionScopeResult.Value;
 
             GroupId newGroupId = GroupId.Create();
-            GroupName newGroupName = GroupName.GetCurrent(command.Group.Name);
+            GroupName newGroupName = GroupName.GetCurrent(
+                command.Group.NameRus,
+                command.Group.NameEng);
 
             Group? parent = null;
 
@@ -64,9 +66,12 @@ namespace AlcoholService.Core.Groups.Commands
                 parent = requestedParent.Value[0];
             }
 
+            GroupPath newGroupPath = GroupPath.Create(parent?.Path, newGroupName);
+
             Group newGroup = Group.Create(
                 newGroupId,
                 newGroupName,
+                newGroupPath,
                 parent,
                 command.Group.IsActive)
                 .Value;

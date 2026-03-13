@@ -1,10 +1,13 @@
 namespace AlcoholService.Contracts.Groups
 {
-    public record GroupDto(
-        Guid Id,
-        string Name,
-        Guid? ParentId,
-        bool IsActive,
-        DateTime CreatedAt,
-        DateTime UpdatedAt);
+    public record GroupDto
+    {
+        public Guid Id { get; init; }
+        public GroupNameDto Name { get; init; } = null!;
+        public string Path { get; init; } = string.Empty;
+        public Guid? ParentId { get; init; }
+        public bool IsActive { get; init; }
+        public DateTime CreatedAt { get; init; }
+        public DateTime UpdatedAt { get; init; }
+    }
 }
