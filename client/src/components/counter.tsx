@@ -1,20 +1,15 @@
 "use client";
 
 import { Button } from "@/components/ui/button";
-import { useState } from "react";
+import { useCounter } from "@/hooks/use-counter";
 
 export default function Counter() {
-  const [counter, setCounter] = useState(0);
-  const isWin = counter >= 10;
-
-  function handleClick() {
-    setCounter(counter + 1);
-  }
+  const { counter, click, isWin } = useCounter();
 
   return (
     <div className="flex flex-col gap-5">
       <CoolCount count={counter} />
-      <Button onClick={handleClick} className="w-fit">
+      <Button onClick={click} className="w-fit">
         Увеличить
       </Button>
 
