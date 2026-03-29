@@ -13,7 +13,7 @@ namespace AlcoholService.Core.Alcohols.Commands
                 .MinimumLength(LengthConsts.LENGTH_3).WithMessage("Имя не может быть меньше 3 символов!")
                 .MaximumLength(LengthConsts.LENGTH_100).WithMessage("Имя не может быть больше 100 символов!");
 
-            RuleFor(a => a.GroupsIds)
+            RuleFor(a => a.GroupId)
                 .NotEmpty().WithMessage("Должна быть указана хотя бы одна группа!");
         }
     }

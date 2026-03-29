@@ -1,7 +1,7 @@
 "use client";
 
-import { Button } from "@/components/ui/button";
-import { useCounter } from "@/hooks/use-counter";
+import { Button } from "@/shared/components/ui/button";
+import { useCounter } from "@/shared/hooks/use-counter";
 
 export default function Counter() {
   const { counter, click, isWin } = useCounter();

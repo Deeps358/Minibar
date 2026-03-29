@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Inter, Oxanium } from "next/font/google";
 import "./globals.css";
-import { cn } from "@/lib/utils";
-import Header from "@/components/header/header";
-import { SidebarProvider } from "@/components/ui/sidebar";
-import { AppSidebar } from "@/components/sidebar/app.sidepar";
+import { cn } from "@/shared/lib/utils";
+import Header from "@/features/header/header";
+import { SidebarProvider } from "@/shared/components/ui/sidebar";
+import { AppSidebar } from "@/features/sidebar/app.sidepar";
 
 const oxaniumHeading = Oxanium({
   subsets: ["latin"],

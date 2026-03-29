@@ -12,15 +12,16 @@ import {
   SidebarMenuItem,
   SidebarTrigger,
   useSidebar,
-} from "../ui/sidebar";
+} from "@/shared/components/ui/sidebar";
 import { routes } from "@/shared/routes";
-import { Home, ListTodo, Plus } from "lucide-react";
+import { BottleWine, Home, ListTodo, Plus } from "lucide-react";
 import { usePathname } from "next/navigation";
 
 const menuItems = [
   { href: routes.home, label: "Главная", icon: Home },
   { href: routes.counter, label: "Счётчик", icon: Plus },
   { href: routes.todo, label: "Список дел", icon: ListTodo },
+  { href: routes.alcohol, label: "Весь алкоголь", icon: BottleWine },
 ];
 
 export function AppSidebar() {
