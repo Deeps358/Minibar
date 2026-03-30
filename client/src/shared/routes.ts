@@ -3,4 +3,5 @@ export const routes = {
   counter: "/counter",
   todo: "/todo",
   alcohol: "/alcohol",
+  groups: "/groups",
 };

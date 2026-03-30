@@ -22,6 +22,7 @@ const menuItems = [
   { href: routes.counter, label: "Счётчик", icon: Plus },
   { href: routes.todo, label: "Список дел", icon: ListTodo },
   { href: routes.alcohol, label: "Весь алкоголь", icon: BottleWine },
+  { href: routes.groups, label: "Все группы", icon: BottleWine },
 ];
 
 export function AppSidebar() {
