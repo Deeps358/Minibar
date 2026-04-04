@@ -12,7 +12,7 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace AlcoholService.Infrastructure.Postgres.Migrations
 {
     [DbContext(typeof(AlcoholServiceDbContext))]
-    [Migration("20260301112113_Initial")]
+    [Migration("20260313211824_Initial")]
     partial class Initial
     {
         /// <inheritdoc />
@@ -20,7 +20,7 @@ namespace AlcoholService.Infrastructure.Postgres.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "10.0.3")
+                .HasAnnotation("ProductVersion", "10.0.4")
                 .HasAnnotation("Relational:MaxIdentifierLength", 63);
 
             NpgsqlModelBuilderExtensions.HasPostgresExtension(modelBuilder, "ltree");
@@ -40,18 +40,12 @@ namespace AlcoholService.Infrastructure.Postgres.Migrations
                         .HasColumnType("boolean")
                         .HasColumnName("is_active");
 
-                    b.Property<Guid?>("ParentId")
-                        .HasColumnType("uuid")
-                        .HasColumnName("parent_id");
-
                     b.Property<DateTime>("UpdatedAt")
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("updated_at");
 
                     b.HasKey("Id")
                         .HasName("pk_alcohols");
-
-                    b.HasIndex("ParentId");
 
                     b.ToTable("alcohols", (string)null);
                 });
@@ -99,6 +93,16 @@ namespace AlcoholService.Infrastructure.Postgres.Migrations
                         .HasColumnType("boolean")
                         .HasColumnName("is_active");
 
+                    b.Property<Guid?>("ParentId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("parent_id");
+
+                    b.Property<string>("Path")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("ltree")
+                        .HasColumnName("path");
+
                     b.Property<DateTime>("UpdatedAt")
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("updated_at");
@@ -106,16 +110,18 @@ namespace AlcoholService.Infrastructure.Postgres.Migrations
                     b.HasKey("Id")
                         .HasName("pk_groups");
 
+                    b.HasIndex("ParentId");
+
+                    b.HasIndex("Path")
+                        .HasDatabaseName("idx_groups_path");
+
+                    NpgsqlIndexBuilderExtensions.HasMethod(b.HasIndex("Path"), "gist");
+
                     b.ToTable("groups", (string)null);
                 });
 
             modelBuilder.Entity("AlcoholService.Entities.Alcohol", b =>
                 {
-                    b.HasOne("AlcoholService.Entities.Alcohol", "Parent")
-                        .WithMany("Childrens")
-                        .HasForeignKey("ParentId")
-                        .OnDelete(DeleteBehavior.Restrict);
-
                     b.OwnsOne("AlcoholService.Entities.ValueObjects.Alcohols.AlcoABV", "ABV", b1 =>
                         {
                             b1.Property<Guid>("AlcoholId")
@@ -193,8 +199,6 @@ namespace AlcoholService.Infrastructure.Postgres.Migrations
 
                     b.Navigation("Name")
                         .IsRequired();
-
-                    b.Navigation("Parent");
                 });
 
             modelBuilder.Entity("AlcoholService.Entities.AlcoholGroup", b =>
@@ -214,23 +218,35 @@ namespace AlcoholService.Infrastructure.Postgres.Migrations
 
             modelBuilder.Entity("AlcoholService.Entities.Group", b =>
                 {
+                    b.HasOne("AlcoholService.Entities.Group", "Parent")
+                        .WithMany("Childrens")
+                        .HasForeignKey("ParentId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
                     b.OwnsOne("AlcoholService.Entities.ValueObjects.Groups.GroupName", "Name", b1 =>
                         {
-                            b1.Property<Guid>("GroupId")
-                                .HasColumnType("uuid");
+                            b1.Property<Guid>("GroupId");
 
-                            b1.Property<string>("Name")
+                            b1.Property<string>("NameEng")
                                 .IsRequired()
-                                .HasMaxLength(100)
-                                .HasColumnType("character varying(100)")
-                                .HasColumnName("name");
+                                .HasMaxLength(50)
+                                .HasJsonPropertyName("name_eng");
+
+                            b1.Property<string>("NameRus")
+                                .IsRequired()
+                                .HasMaxLength(50)
+                                .HasJsonPropertyName("name_rus");
 
                             b1.HasKey("GroupId");
 
-                            b1.HasIndex("Name")
+                            b1.HasIndex("NameRus")
                                 .IsUnique();
 
                             b1.ToTable("groups");
+
+                            b1
+                                .ToJson("name")
+                                .HasColumnType("jsonb");
 
                             b1.WithOwner()
                                 .HasForeignKey("GroupId");
@@ -238,18 +254,20 @@ namespace AlcoholService.Infrastructure.Postgres.Migrations
 
                     b.Navigation("Name")
                         .IsRequired();
+
+                    b.Navigation("Parent");
                 });
 
             modelBuilder.Entity("AlcoholService.Entities.Alcohol", b =>
                 {
-                    b.Navigation("Childrens");
-
                     b.Navigation("Groups");
                 });
 
             modelBuilder.Entity("AlcoholService.Entities.Group", b =>
                 {
                     b.Navigation("Alcohols");
+
+                    b.Navigation("Childrens");
                 });
 #pragma warning restore 612, 618
         }

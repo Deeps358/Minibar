@@ -1,6 +1,8 @@
 namespace AlcoholService.Contracts.Groups
 {
     public record CreateGroupRequest(
-        string Name,
+        string NameEng,
+        string NameRus,
+        Guid? ParentId,
         bool IsActive);
 }

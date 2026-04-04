@@ -5,8 +5,6 @@ namespace AlcoholService.Entities
 {
     public class Alcohol
     {
-        private readonly List<Alcohol> _childrens = [];
-
         private readonly List<AlcoholGroup> _groups = [];
 
         public Alcohol()
@@ -19,7 +17,6 @@ namespace AlcoholService.Entities
             AlcoName name,
             AlcoABV? abv,
             AlcoInfo? info,
-            Alcohol? parent,
             IEnumerable<AlcoholGroup> groups,
             bool isActive)
         {
@@ -27,7 +24,7 @@ namespace AlcoholService.Entities
             Name = name;
             ABV = abv;
             Info = info;
-            Parent = parent;
+            _groups = groups.ToList();
             IsActive = isActive;
             CreatedAt = DateTime.UtcNow;
             UpdatedAt = DateTime.UtcNow;
@@ -40,12 +37,6 @@ namespace AlcoholService.Entities
         public AlcoABV? ABV { get; private set; }
 
         public AlcoInfo? Info { get; private set; }
-
-        public AlcoId? ParentId { get; private set; }
-
-        public Alcohol? Parent { get; private set; }
-
-        public IReadOnlyList<Alcohol> Childrens => _childrens;
 
         public IReadOnlyList<AlcoholGroup> Groups => _groups;
 
@@ -60,11 +51,10 @@ namespace AlcoholService.Entities
             AlcoName name,
             AlcoABV? abv,
             AlcoInfo? info,
-            Alcohol? parent,
             IEnumerable<AlcoholGroup> groups,
             bool isActive)
         {
-            Alcohol alcohol = new Alcohol(id, name, abv, info, parent, groups, isActive);
+            Alcohol alcohol = new Alcohol(id, name, abv, info, groups, isActive);
             return alcohol;
         }
     }

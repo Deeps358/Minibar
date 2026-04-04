@@ -15,6 +15,7 @@ namespace AlcoholService.Web
 
         public static IServiceCollection AddWebDependencies(this IServiceCollection services)
         {
+            services.AddCors();
             services.AddControllers();
             services.AddOpenApi(options =>
             {

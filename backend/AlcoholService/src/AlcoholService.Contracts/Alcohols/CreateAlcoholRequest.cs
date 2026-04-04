@@ -4,7 +4,6 @@ namespace AlcoholService.Contracts.Alcohols
         string Name,
         float? ABV,
         AlcoInfoDto? Info,
-        Guid? ParentId,
-        Guid[] GroupsIds,
+        Guid GroupId,
         bool IsActive);
 }
