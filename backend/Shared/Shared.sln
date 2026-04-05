@@ -15,6 +15,8 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "SolutionFolder", "SolutionF
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Framework", "Framework\Framework.csproj", "{CFBAFECC-90A2-41E8-AA33-F800BBB035F6}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Messaging", "Messaging\Messaging.csproj", "{61EFA623-77A0-4EA3-BEC6-53718EF7558B}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -33,6 +35,10 @@ Global
 		{CFBAFECC-90A2-41E8-AA33-F800BBB035F6}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{CFBAFECC-90A2-41E8-AA33-F800BBB035F6}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{CFBAFECC-90A2-41E8-AA33-F800BBB035F6}.Release|Any CPU.Build.0 = Release|Any CPU
+		{61EFA623-77A0-4EA3-BEC6-53718EF7558B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{61EFA623-77A0-4EA3-BEC6-53718EF7558B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{61EFA623-77A0-4EA3-BEC6-53718EF7558B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{61EFA623-77A0-4EA3-BEC6-53718EF7558B}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

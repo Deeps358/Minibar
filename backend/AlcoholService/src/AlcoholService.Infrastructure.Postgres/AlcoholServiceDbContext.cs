@@ -1,7 +1,8 @@
-using AlcoholService.Core.Database;
+﻿using AlcoholService.Core.Database;
 using AlcoholService.Entities;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
+using Wolverine.EntityFrameworkCore;
 
 namespace AlcoholService.Infrastructure.Postgres
 {
@@ -23,6 +24,7 @@ namespace AlcoholService.Infrastructure.Postgres
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             modelBuilder.HasPostgresExtension("ltree");
+            modelBuilder.MapWolverineEnvelopeStorage();
             modelBuilder.ApplyConfigurationsFromAssembly(typeof(AlcoholServiceDbContext).Assembly);
         }
 
