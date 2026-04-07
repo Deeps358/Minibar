@@ -13,10 +13,10 @@ namespace AlcoholService.Infrastructure.Postgres
         public static IServiceCollection AddInfrastructure(this IServiceCollection services, IConfiguration configuration)
         {
             services.AddScoped<AlcoholServiceDbContext>(_ =>
-                new AlcoholServiceDbContext(configuration.GetConnectionString("AlcoholServiceDevDb")!));
+                new AlcoholServiceDbContext(configuration.GetConnectionString("PostgreSQL")!));
 
             services.AddScoped<IReadDbContext, AlcoholServiceDbContext>(_ =>
-                new AlcoholServiceDbContext(configuration.GetConnectionString("AlcoholServiceDevDb")!));
+                new AlcoholServiceDbContext(configuration.GetConnectionString("PostgreSQL")!));
 
             services.AddScoped<IAlcoholsRepository, AlcoholRepository>();
             services.AddScoped<IGroupsRepository, GroupRepository>();
